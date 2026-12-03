@@ -1,0 +1,72 @@
+{
+  "name": "@webship-js/flask-steps",
+  "version": "2.0.0",
+  "description": "Cucumber step definitions for Flask web apps, a plugin for webship-js (Playwright and Cucumber): steps that register and sign in and out through the app's own forms, read its flash messages, write, edit and delete through its pages, read Werkzeug's refusal pages and the session cookie as the app sets it, and read its JSON answers, waiting on the page that answers each form, never on a fixed time.",
+  "main": "tests/step-definitions/flask-support.js",
+  "files": [
+    "tests/step-definitions/",
+    "tests/features/",
+    "demo/",
+    "assets/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "cucumber-js --config cucumber.js",
+    "test:dry": "cucumber-js --config cucumber.js --dry-run",
+    "test:examples": "node tests/check-examples.js",
+    "test:paths": "node tests/check-paths.js",
+    "test:must-fail": "node tests/check-must-fail.js",
+    "test:chromium": "BROWSER=chromium cucumber-js --config cucumber.js",
+    "test:firefox": "BROWSER=firefox cucumber-js --config cucumber.js",
+    "test:webkit": "BROWSER=webkit cucumber-js --config cucumber.js",
+    "test:headed": "HEADLESS=false cucumber-js --config cucumber.js",
+    "generate-reports": "generate-reports",
+    "test:fast": "SLOW_MO=0 cucumber-js --config cucumber.js",
+    "demo:build": "bash .github/scripts/build-demo.sh",
+    "demo:remove": "bash .github/scripts/remove-demo.sh"
+  },
+  "keywords": [
+    "webship-js",
+    "flask",
+    "werkzeug",
+    "python",
+    "wsgi",
+    "gunicorn",
+    "flash-messages",
+    "session-cookie",
+    "cucumber",
+    "cucumber-js",
+    "playwright",
+    "bdd",
+    "testing",
+    "e2e",
+    "gherkin"
+  ],
+  "author": "Webship.co",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/webship/flask-steps.git"
+  },
+  "bugs": {
+    "url": "https://github.com/webship/flask-steps/issues"
+  },
+  "homepage": "https://github.com/webship/flask-steps#readme",
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">= 24.0"
+  },
+  "peerDependencies": {
+    "webship-js": "^2.0.20"
+  },
+  "devDependencies": {
+    "tsx": "^4.23.0",
+    "webship-js": "^2.0.20"
+  },
+  "overrides": {
+    "@cucumber/cucumber": "^12"
+  }
+}
