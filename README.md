@@ -1,5 +1,9 @@
 # flask-steps
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship-js/flask-steps) · [GitHub](https://github.com/webship/flask-steps) · [Issues](https://github.com/webship/flask-steps/issues) · [Releases](https://github.com/webship/flask-steps/releases) · [Docs](https://webship.co/docs/webship-js/2.0.x/flask-step-definitions) · [Webship-js](https://webship.co/docs/webship-js/2.0.x)
+<!-- links:end -->
+
 <p align="center"><img src="https://raw.githubusercontent.com/webship/flask-steps/2.0.x/assets/logo.svg" alt="Flask logo" width="96"></p>
 
 Cucumber step definitions for Flask web apps, for [webship-js](https://webship.co/docs/webship-js/2.0.x), a BDD browser
@@ -34,7 +38,7 @@ No step phrase names the framework: a scenario reads `Given I am signed in to th
 ## Install
 
 ```bash
-npm install --save-dev @webship-js/flask-steps
+npm install --save-dev webship-js @webship-js/flask-steps
 ```
 
 List its step definitions in `cucumber.js`, after webship-js's own, and name the accounts in its world parameters,
@@ -57,6 +61,8 @@ worldParameters: {
   },
 },
 ```
+
+In the [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x) (container-based, DDEV by default), the [`@webship.co/workspace-flask`](https://webship.co/docs/webship-workspace/1.0.x/plugins/flask) plugin builds a site and wires this pack into its tests: see [its Install section](https://github.com/webship/workspace-flask#install).
 
 ## Quick start
 
@@ -169,6 +175,17 @@ second run passes the same way, as it does in CI.
 
 - `Then the web app should have answered <status> with the error "<text>"`
 - `Then the web app's answer should list <n> "<property>"`
+
+## Users and roles
+
+The accounts this suite signs in as, each with a real role of Flask (the build makes them with its own tools).
+
+| User | Role in Flask | What they can do |
+| --- | --- | --- |
+| `tester` | user | Registers and signs in |
+| `other` | user | Second account |
+
+Roles as Flask documents them: https://flask.palletsprojects.com/en/stable/tutorial/
 
 ## The accounts
 
